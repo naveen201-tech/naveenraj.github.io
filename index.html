@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naveen Raj Anbazhagan — Data Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F6F2;
+    --surface: #FFFFFF;
+    --border: #E8E6DF;
+    --text-primary: #1A1916;
+    --text-secondary: #6B6860;
+    --text-muted: #A09E98;
+    --accent: #2A5C45;
+    --accent-light: #EAF3EE;
+    --accent-warm: #C4873A;
+    --tag-bg: #F0EEE8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* Top nav bar */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .page-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  /* Profile card */
+  .profile-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+    animation: fadeUp 0.5s ease both;
+  }
+  .profile-banner {
+    height: 100px;
+    background: linear-gradient(135deg, #2A5C45 0%, #1a3d2e 50%, #0f2419 100%);
+    position: relative;
+  }
+  .profile-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .profile-body {
+    padding: 0 2rem 1.75rem;
+    position: relative;
+  }
+  .avatar-wrap {
+    position: relative;
+    display: inline-block;
+    margin-top: -44px;
+    margin-bottom: 0.75rem;
+  }
+  .avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2A5C45, #C4873A);
+    border: 4px solid var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-weight: 500;
+    color: white;
+    letter-spacing: -0.02em;
+  }
+  .open-badge {
+    position: absolute;
+    bottom: 4px;
+    right: -4px;
+    background: var(--accent);
+    color: white;
+    font-size: 0.62rem;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 20px;
+    border: 2px solid var(--surface);
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+  .profile-name {
+    font-family: 'Fraunces', serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin-bottom: 0.2rem;
+  }
+  .profile-title {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.9rem;
+    font-weight: 400;
+  }
+  .profile-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-bottom: 1.1rem;
+  }
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+  .meta-item svg { flex-shrink: 0; }
+  .profile-summary {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 580px;
+    border-top: 1px solid var(--border);
+    padding-top: 1.1rem;
+    margin-top: 0.5rem;
+  }
+  .cta-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    font-size: 0.83rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #1f4433; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    font-size: 0.83rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+  /* Section cards */
+  .section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.25rem;
+    animation: fadeUp 0.5s ease both;
+  }
+  .section-card:nth-child(2) { animation-delay: 0.07s; }
+  .section-card:nth-child(3) { animation-delay: 0.14s; }
+  .section-card:nth-child(4) { animation-delay: 0.21s; }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    margin-left: 8px;
+  }
+
+  /* Skills */
+  .skill-group { margin-bottom: 1.25rem; }
+  .skill-group:last-child { margin-bottom: 0; }
+  .skill-group-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .skill-tag {
+    background: var(--tag-bg);
+    color: var(--text-primary);
+    font-size: 0.8rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 5px;
+    font-weight: 400;
+    border: 1px solid var(--border);
+    transition: all 0.15s;
+  }
+  .skill-tag:hover {
+    background: var(--accent-light);
+    border-color: #b0d4be;
+    color: var(--accent);
+  }
+  .skill-tag.highlight {
+    background: var(--accent-light);
+    border-color: #b0d4be;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* Stats row */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    text-align: center;
+    animation: fadeUp 0.5s ease both;
+    animation-delay: 0.1s;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .stat-card:hover { border-color: #b0d4be; transform: translateY(-2px); }
+  .stat-number {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--accent);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  /* Education */
+  .edu-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .edu-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+  .edu-name { font-size: 0.92rem; font-weight: 500; color: var(--text-primary); }
+  .edu-degree { font-size: 0.83rem; color: var(--text-secondary); }
+  .edu-year { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* Contact footer */
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.83rem;
+    color: var(--text-secondary);
+    padding: 0.5rem 1rem;
+    background: var(--tag-bg);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+  .contact-item:hover { border-color: var(--accent); color: var(--accent); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .stats-row { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .stat-number { font-size: 1.5rem; }
+    .profile-body { padding: 0 1.25rem 1.5rem; }
+    .section-card { padding: 1.25rem; }
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">NR</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- Profile Card -->
+  <div class="profile-card" id="about">
+    <div class="profile-banner"></div>
+    <div class="profile-body">
+      <div class="avatar-wrap">
+        <div class="avatar">NR</div>
+        <span class="open-badge">Open to Work</span>
+      </div>
+      <h1 class="profile-name">Naveen Raj Anbazhagan</h1>
+      <p class="profile-title">Data Engineer · Azure · Databricks · Snowflake · PySpark</p>
+      <div class="profile-meta">
+        <span class="meta-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Chennai, India
+        </span>
+        <span class="meta-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Accenture · Bank of America project
+        </span>
+        <span class="meta-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          2 years experience
+        </span>
+      </div>
+      <p class="profile-summary">
+        Data Engineer with 2 years of hands-on experience building scalable ETL/ELT pipelines, cloud-native workflows, and data platforms. 
+        Delivered enterprise-grade data solutions for Bank of America using Databricks, Snowflake, Azure, and PySpark — processing high-volume 
+        financial datasets including customer transactions, loan portfolios, and regulatory reports. Passionate about clean architecture, data 
+        reliability, and enabling data-driven decisions at scale.
+      </p>
+      <div class="cta-row">
+        <a href="mailto:naveenrajak201@gmail.com" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+          Get in touch
+        </a>
+        <a href="tel:+917305064869" class="btn-outline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.13.96.33 1.9.6 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.27-1.27a2 2 0 0 1 2.11-.45c.91.27 1.85.47 2.81.6a2 2 0 0 1 1.72 2.05z"/></svg>
+          +91 73050 64869
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-number">2+</div>
+      <div class="stat-label">Years experience</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">5+</div>
+      <div class="stat-label">Cloud & data tools</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">1</div>
+      <div class="stat-label">Enterprise client</div>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div class="section-card" id="skills">
+    <h2 class="section-title">Technical Skills</h2>
+
+    <div class="skill-group">
+      <div class="skill-group-label">Programming & Scripting</div>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">Python</span>
+        <span class="skill-tag highlight">PySpark</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">CTEs</span>
+        <span class="skill-tag">Window Functions</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-label">ETL & Orchestration</div>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">Databricks</span>
+        <span class="skill-tag highlight">Azure Data Factory</span>
+        <span class="skill-tag">Apache Airflow</span>
+        <span class="skill-tag">Apache Spark</span>
+        <span class="skill-tag">dbt</span>
+        <span class="skill-tag">Kafka</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-label">Data Warehousing & Storage</div>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">Snowflake</span>
+        <span class="skill-tag highlight">Delta Lake</span>
+        <span class="skill-tag">SQL Server</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">Azure Synapse</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-label">Cloud Platforms</div>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">Azure</span>
+        <span class="skill-tag">Azure Data Lake</span>
+        <span class="skill-tag">Blob Storage</span>
+        <span class="skill-tag">AWS S3</span>
+        <span class="skill-tag">AWS Glue</span>
+        <span class="skill-tag">AWS Athena</span>
+        <span class="skill-tag">AWS Lambda</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-label">Data Governance & Modeling</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Unity Catalog</span>
+        <span class="skill-tag">Star Schema</span>
+        <span class="skill-tag">Snowflake Schema</span>
+        <span class="skill-tag">OLTP / OLAP</span>
+        <span class="skill-tag">Data Reconciliation</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-label">Tools & Practices</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">Jenkins</span>
+        <span class="skill-tag">Jira</span>
+        <span class="skill-tag">Agile</span>
+        <span class="skill-tag">Power BI</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Education -->
+  <div class="section-card" id="education">
+    <h2 class="section-title">Education</h2>
+    <div class="edu-item">
+      <div class="edu-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div>
+        <div class="edu-name">K Ramakrishnan College of Technology, Trichy</div>
+        <div class="edu-degree">B.E. — Electrical and Electronics Engineering</div>
+        <div class="edu-year">2019 – 2023</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="section-card" id="contact">
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-row">
+      <a href="mailto:naveenrajak201@gmail.com" class="contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        naveenrajak201@gmail.com
+      </a>
+      <a href="tel:+917305064869" class="contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.13.96.33 1.9.6 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.27-1.27a2 2 0 0 1 2.11-.45c.91.27 1.85.47 2.81.6a2 2 0 0 1 1.72 2.05z"/></svg>
+        +91 73050 64869
+      </a>
+      <span class="contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Chennai, Tamil Nadu
+      </span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
